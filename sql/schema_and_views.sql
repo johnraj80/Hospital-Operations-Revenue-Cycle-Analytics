@@ -76,7 +76,7 @@ UNION ALL
 SELECT 'fact_billing', COUNT(*) FROM fact_billing;
 
 -- View 1: Enriched Patient Dimension
-CREATE OR REPLACE VIEW vw_dim_patients AS
+CREATE OR REPLACE VIEW patients AS
 SELECT 
     patient_id,
     CONCAT(first_name, ' ', last_name) AS patient_name,
@@ -94,7 +94,7 @@ SELECT
 FROM dim_patients;
 
 -- View 2: Enriched Doctor Dimension
-CREATE OR REPLACE VIEW vw_dim_doctors AS
+CREATE OR REPLACE VIEW doctors AS
 SELECT 
     doctor_id,
     CONCAT('Dr. ', first_name, ' ', last_name) AS doctor_name,
@@ -109,7 +109,7 @@ SELECT
 FROM dim_doctors;
 
 -- View 3: Master Clinical & Revenue Fact View
-CREATE OR REPLACE VIEW vw_fact_clinical_revenue AS
+CREATE OR REPLACE VIEW clinical_revenue AS
 WITH ordered_appointments AS (
     SELECT 
         a.*,
@@ -151,7 +151,7 @@ LEFT JOIN fact_billing b
     ON t.treatment_id = b.treatment_id;
 
 -- Preview your finished Master Fact View
-SELECT * FROM vw_fact_clinical_revenue LIMIT 10;
+SELECT * FROM clinical_revenue LIMIT 10;
 
 
 
