@@ -12,10 +12,10 @@ Hospital leadership needed data-driven visibility into two critical operational 
 ---
 
 ## 🏗️ Data Architecture (MySQL Star Schema & Semantic Layer)
-Five raw relational CSVs (`patients`, `doctors`, `appointments`, `treatments`, `billing`) were normalized in **MySQL 8.0** with enforced Foreign Key constraints and exposed to Power BI via a clean **Semantic View Layer (`vw_*`)** alongside a custom DAX **`Dim_Date`** table:
+Five raw relational CSVs (`patients`, `doctors`, `appointments`, `treatments`, `billing`) were normalized in **MySQL 8.0** with enforced Foreign Key constraints and exposed to Power BI via a clean **Semantic View Layer (`vw_*`)** alongside a custom DAX **`Date`** table:
 
-* **Fact View (`vw_fact_clinical_revenue`):** Joins appointments, treatments, and billing; engineers `is_missed_appointment`, `is_30day_return_visit` (via SQL `LAG()` window function), `collected_revenue`, and `uncollected_revenue`.
-* **Dimension Views (`vw_dim_patients`, `vw_dim_doctors`, `Dim_Date`):** Enriches patient age brackets, insurance providers, doctor experience tiers, medical specializations, hospital branches, and chronological calendar attributes.
+* **Fact View (`Clinical_Revenue`):** Joins appointments, treatments, and billing; engineers `is_missed_appointment`, `is_30day_return_visit` (via SQL `LAG()` window function), `collected_revenue`, and `uncollected_revenue`.
+* **Dimension Views (`Patients`, `Doctors`, `Date`):** Enriches patient age brackets, insurance providers, doctor experience tiers, medical specializations, hospital branches, and chronological calendar attributes.
 
 ---
 
