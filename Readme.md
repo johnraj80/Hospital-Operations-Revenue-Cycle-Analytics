@@ -54,21 +54,3 @@ Five raw relational CSVs (`patients`, `doctors`, `appointments`, `treatments`, `
 ### 4. Star Schema Data Model
 ![Star Schema Model](dashboard_images/Data_Modeling.png)
 
----
-
-## 📁 Repository Structure
-```text
-hospital-operations-revenue-analytics/
-├── data/                           # Raw CSV source files (5 relational tables)
-│   ├── patients.csv
-│   ├── doctors.csv
-│   ├── appointments.csv
-│   ├── treatments.csv
-│   └── billing.csv
-├── sql/
-│   ├── 01_schema_and_views.sql     # Star Schema DDL, FK constraints & analytical views
-│   └── 02_exploratory_analysis.sql # 6 business deep-dive & KPI validation queries
-├── powerbi/
-│   └── hospital_analytics.pbix     # Interactive 3-page Power BI report
-├── screenshots/                    # Dashboard & Star Schema visual previews
-└── README.md
