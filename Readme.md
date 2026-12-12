@@ -22,13 +22,13 @@ Five raw relational CSVs (`patients`, `doctors`, `appointments`, `treatments`, `
 ## 📊 Key Findings & Actionable Recommendations
 
 ### 1. Executive Overview & Scheduling Operations
-* **51.5% Missed Appointment Rate:** Out of **200 total appointments**, only **46 (`23.0%`)** were completed, while **103 (`51.5%`)** resulted in `No-show` or `Cancelled` outcomes.
+* **52% Missed Appointment Rate:** Out of **200 total appointments**, only **46 (`23.0%`)** were completed, while **103 (`52%`)** resulted in `No-show` or `Cancelled` outcomes.
 * **25.0% 30-Day Return Rate:** One in four appointments involved patients returning within 30 days of a prior visit, highlighting opportunities for stronger post-visit care protocols.
 * **Peak Bottleneck Windows:** The day-of-week × appointment-hour matrix heatmap reveals concentrated missed-appointment spikes during mid-to-late afternoon slots (`2 PM – 5 PM`), particularly on Tuesdays and Wednesdays.
 * **Recommendation:** Deploy automated SMS/WhatsApp reminders 24 hours and 2 hours prior to afternoon appointments and introduce standby overbooking for high no-show time blocks.
 
 ### 2. Revenue Cycle & Billing Leakage
-* **\$377.82K Revenue at Risk (68.5% Uncollected):** Out of **\$551.25K** in total billed treatments, **\$173.42K (`31.5%`)** was collected (`Paid`), while **\$377.82K** remains tied up in `Pending` or `Failed` payment statuses.
+* **\$377.82K Revenue at Risk (68.5% Uncollected):** Out of **\$551.25K** in total billed treatments, **\$173.42K (`31%`)** was collected (`Paid`), while **\$377.82K** remains tied up in `Pending` or `Failed` payment statuses.
 * **Payer & Payment Channel Exposure:** `MedCare Plus` and `WellnessCorp` represent the highest uncollected claim balances, while `Failed` transactions account for ~32%–38% of billed volume across Credit Card, Insurance, and Cash methods.
 * **Recommendation:** Audit payment gateway failure codes for Credit Card/Insurance rejections and prioritize daily collections outreach using the **High-Value Unpaid Claims Action List** on Page 3.
 
