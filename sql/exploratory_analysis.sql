@@ -1,4 +1,4 @@
-USE hospital_star_schema;
+USE hospital_analytics;
 
 SELECT 
     COUNT(appointment_id) AS total_appointments,
@@ -10,4 +10,4 @@ SELECT
     ROUND(SUM(collected_revenue), 2) AS total_collected_revenue,
     ROUND(SUM(uncollected_revenue), 2) AS total_revenue_at_risk,
     ROUND(100.0 * SUM(collected_revenue) / SUM(billed_amount), 2) AS collection_rate_pct
-FROM vw_fact_clinical_revenue;
+FROM v_clinical_revenue;
