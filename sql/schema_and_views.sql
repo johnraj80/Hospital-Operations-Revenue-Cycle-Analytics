@@ -1,8 +1,8 @@
-CREATE DATABASE IF NOT EXISTS hospital_star_schema;
-USE hospital_star_schema;
+CREATE DATABASE IF NOT EXISTS hospital_analytics;
+USE hospital_analytics;
 
--- 1. Dimension Table: Patients (Load patients.csv here)
-CREATE TABLE dim_patients (
+-- 1. Patients
+CREATE TABLE patients (
     patient_id VARCHAR(20) PRIMARY KEY,
     first_name VARCHAR(50),
     last_name VARCHAR(50),
@@ -16,8 +16,8 @@ CREATE TABLE dim_patients (
     email VARCHAR(100)
 );
 
--- 2. Dimension Table: Doctors (Load doctors.csv here)
-CREATE TABLE dim_doctors (
+-- 2. Doctors
+CREATE TABLE doctors (
     doctor_id VARCHAR(20) PRIMARY KEY,
     first_name VARCHAR(50),
     last_name VARCHAR(50),
@@ -28,8 +28,8 @@ CREATE TABLE dim_doctors (
     email VARCHAR(100)
 );
 
--- 3. Fact Table 1: Appointments (Load appointments.csv here)
-CREATE TABLE fact_appointments (
+-- 3. Appointments
+CREATE TABLE appointments (
     appointment_id VARCHAR(20) PRIMARY KEY,
     patient_id VARCHAR(20),
     doctor_id VARCHAR(20),
@@ -37,23 +37,23 @@ CREATE TABLE fact_appointments (
     appointment_time TIME,
     reason_for_visit VARCHAR(50),
     status VARCHAR(30),
-    FOREIGN KEY (patient_id) REFERENCES dim_patients(patient_id),
-    FOREIGN KEY (doctor_id) REFERENCES dim_doctors(doctor_id)
+    FOREIGN KEY (patient_id) REFERENCES patients(patient_id),
+    FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id)
 );
 
--- 4. Fact Table 2: Treatments (Load treatments.csv here)
-CREATE TABLE fact_treatments (
+-- 4. Treatments
+CREATE TABLE treatments (
     treatment_id VARCHAR(20) PRIMARY KEY,
     appointment_id VARCHAR(20),
     treatment_type VARCHAR(50),
     description VARCHAR(100),
     cost DECIMAL(10, 2),
     treatment_date DATE,
-    FOREIGN KEY (appointment_id) REFERENCES fact_appointments(appointment_id)
+    FOREIGN KEY (appointment_id) REFERENCES appointments(appointment_id)
 );
 
--- 5. Fact Table 3: Billing (Load billing.csv here)
-CREATE TABLE fact_billing (
+-- 5. Billings
+CREATE TABLE billings (
     bill_id VARCHAR(20) PRIMARY KEY,
     patient_id VARCHAR(20),
     treatment_id VARCHAR(20),
@@ -61,22 +61,16 @@ CREATE TABLE fact_billing (
     amount DECIMAL(10, 2),
     payment_method VARCHAR(30),
     payment_status VARCHAR(30),
-    FOREIGN KEY (patient_id) REFERENCES dim_patients(patient_id),
-    FOREIGN KEY (treatment_id) REFERENCES fact_treatments(treatment_id)
+    FOREIGN KEY (patient_id) REFERENCES patients(patient_id),
+    FOREIGN KEY (treatment_id) REFERENCES treatments(treatment_id)
 );
 
-SELECT 'dim_patients' AS table_name, COUNT(*) AS row_count FROM dim_patients
-UNION ALL
-SELECT 'dim_doctors', COUNT(*) FROM dim_doctors
-UNION ALL
-SELECT 'fact_appointments', COUNT(*) FROM fact_appointments
-UNION ALL
-SELECT 'fact_treatments', COUNT(*) FROM fact_treatments
-UNION ALL
-SELECT 'fact_billing', COUNT(*) FROM fact_billing;
+select * from appointments;
 
--- View 1: Enriched Patient Dimension
-CREATE OR REPLACE VIEW patients AS
+
+
+-- View 1: Patients
+CREATE OR REPLACE VIEW v_patients AS
 SELECT 
     patient_id,
     CONCAT(first_name, ' ', last_name) AS patient_name,
@@ -91,10 +85,10 @@ SELECT
     END AS age_group,
     registration_date,
     insurance_provider
-FROM dim_patients;
+FROM patients;
 
--- View 2: Enriched Doctor Dimension
-CREATE OR REPLACE VIEW doctors AS
+-- View 2: Doctors
+CREATE OR REPLACE VIEW v_doctors AS
 SELECT 
     doctor_id,
     CONCAT('Dr. ', first_name, ' ', last_name) AS doctor_name,
@@ -106,10 +100,10 @@ SELECT
         ELSE 'Senior (20+ yrs)'
     END AS experience_tier,
     hospital_branch
-FROM dim_doctors;
+FROM doctors;
 
--- View 3: Master Clinical & Revenue Fact View
-CREATE OR REPLACE VIEW clinical_revenue AS
+-- View 3: Clinical_Revenue
+CREATE OR REPLACE VIEW v_clinical_revenue AS
 WITH ordered_appointments AS (
     SELECT 
         a.*,
@@ -117,7 +111,7 @@ WITH ordered_appointments AS (
             PARTITION BY a.patient_id 
             ORDER BY a.appointment_date, a.appointment_time
         ) AS prev_visit_date
-    FROM fact_appointments a
+    FROM appointments a
 )
 SELECT 
     oa.appointment_id,
@@ -145,13 +139,12 @@ SELECT
     CASE WHEN b.payment_status = 'Paid' THEN b.amount ELSE 0 END AS collected_revenue,
     CASE WHEN b.payment_status IN ('Pending', 'Failed') THEN b.amount ELSE 0 END AS uncollected_revenue
 FROM ordered_appointments oa
-LEFT JOIN fact_treatments t 
+LEFT JOIN treatments t 
     ON oa.appointment_id = t.appointment_id
-LEFT JOIN fact_billing b 
+LEFT JOIN billings b 
     ON t.treatment_id = b.treatment_id;
-
--- Preview your finished Master Fact View
-SELECT * FROM clinical_revenue LIMIT 10;
+    -- Preview your finished Master Fact View
+SELECT * FROM v_clinical_revenue LIMIT 10;
 
 
 
